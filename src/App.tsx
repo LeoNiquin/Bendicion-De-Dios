@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import React, { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   ArrowLeftRight, CarFront, ChevronRight, MapPin,
   MessageCircle, Mountain, Phone, ShieldCheck, Sparkles, Users
@@ -127,101 +127,87 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <div className="brand-mark"><Mountain size={23}/></div>
-        <div><strong>BENDICIÓN DE DIOS</strong><span>TRANSPORTE Y VIAJES</span></div>
-        <a className="admin-button" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={15}/> Contactar</a>
+    <main className="bd-app">
+      <div className="bd-glow bd-glow-one"/>
+      <div className="bd-glow bd-glow-two"/>
+      <header className="bd-header">
+        <a className="bd-brand" href="#inicio" aria-label="Bendición de Dios, inicio">
+          <div className="bd-brand-icon"><Mountain size={25}/></div>
+          <div><strong>BENDICIÓN DE DIOS</strong><span>TRANSPORTE Y VIAJES</span></div>
+        </a>
+        <a className="bd-header-contact" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Contactar</a>
       </header>
 
-      <section className="hero">
-        <span className="eyebrow"><Sparkles size={13}/> VIAJA CON CONFIANZA</span>
-        <h1>Tu próximo destino,<br/><em>más cerca de ti.</em></h1>
-        <p>Salidas diarias. Coordinamos contigo el vehículo disponible y los detalles de tu viaje.</p>
-        <div className="hero-route"><MapPin size={16}/> Huamachuco <span className="route-line"/> Chagual · Patas · Retamas · Tayabamba · Trujillo</div>
+      <section className="bd-hero" id="inicio">
+        <div className="bd-hero-copy">
+          <span className="bd-eyebrow"><Sparkles size={14}/> VIAJA CON CONFIANZA</span>
+          <h1>Tu camino,<br/><em>en buenas manos.</em></h1>
+          <p>Conectamos tus destinos con un servicio cercano, cómodo y confiable. Cuéntanos tu recorrido y coordinaremos contigo la disponibilidad del vehículo.</p>
+          <div className="bd-daily-note"><span className="bd-pulse"/> Salidas diarias · Coordinación directa</div>
+        </div>
+        <div className="bd-vehicle-art" aria-label="Ilustración de una camioneta viajando por la sierra">
+          <div className="bd-sun"/>
+          <div className="bd-mountain bd-mountain-back"/>
+          <div className="bd-mountain bd-mountain-front"/>
+          <div className="bd-road"/>
+          <div className="bd-car"><CarFront size={112} strokeWidth={1.25}/></div>
+          <div className="bd-art-label"><ShieldCheck size={13}/> VIAJE SEGURO</div>
+        </div>
       </section>
 
-      <section className="booking-card bd-request-card" id="solicitar">
-        <div className="section-heading">
-          <div><span className="step">01</span><h2>Solicita tu viaje</h2></div>
-          <span className="muted">Atención directa</span>
+      <nav className="bd-route-strip" aria-label="Destinos disponibles">
+        <span>DESTINOS QUE CONECTAMOS</span>
+        {["Huamachuco","Chagual","Patas","Retamas","Tayabamba","Trujillo"].map((place,index)=><React.Fragment key={place}>{index>0&&<i/>}<div>{place}</div></React.Fragment>)}
+      </nav>
+
+      <section className="bd-booking-wrap" id="solicitar">
+        <div className="bd-section-heading">
+          <div className="bd-section-icon"><MapPin size={22}/></div>
+          <div><span>COORDINA TU RECORRIDO</span><h2>Solicita tu viaje</h2></div>
         </div>
-        <p className="bd-intro">Indícanos de dónde sales, a dónde deseas llegar y cuántas personas viajarán. Confirmaremos la disponibilidad contigo.</p>
-        <form onSubmit={submitRequest}>
-          <div className="field-grid">
-            <label>
-              <span><MapPin size={14}/> Lugar de salida</span>
-              <select value={origin} onChange={event => changeOrigin(event.target.value)}>
-                {Object.keys(destinations).map(place => <option key={place} value={place}>{place}</option>)}
-              </select>
-            </label>
-            <div className="swap"><ArrowLeftRight size={19}/></div>
-            <label>
-              <span><MapPin size={14}/> Destino</span>
-              <select value={destination} onChange={event => {setDestination(event.target.value);setFeedback("");}}>
-                {destinationOptions.map(place => <option key={place} value={place}>{place}</option>)}
-              </select>
-            </label>
+        <p className="bd-intro">Completa estos datos. Tu solicitud se enviará por WhatsApp y nuestro equipo confirmará la disponibilidad contigo.</p>
+        <form className="bd-form" onSubmit={submitRequest}>
+          <div className="bd-field-row">
+            <label className="bd-field"><span><MapPin size={14}/> Lugar de salida</span><select value={origin} onChange={event=>changeOrigin(event.target.value)}>{Object.keys(destinations).map(place=><option key={place} value={place}>{place}</option>)}</select></label>
+            <div className="bd-swap-icon"><ArrowLeftRight size={20}/></div>
+            <label className="bd-field"><span><MapPin size={14}/> Lugar de llegada</span><select value={destination} onChange={event=>{setDestination(event.target.value);setFeedback("");}}>{destinationOptions.map(place=><option key={place} value={place}>{place}</option>)}</select></label>
           </div>
-          <div className="bd-form-grid">
-            <label>
-              <span><Users size={14}/> Número de personas</span>
-              <input type="number" min="1" step="1" inputMode="numeric" value={people} onChange={event => setPeople(event.target.value)} required/>
-            </label>
-            <label>
-              <span><CarFront size={14}/> Vehículo preferido</span>
-              <select value={vehicle} onChange={event => setVehicle(event.target.value as Vehicle)}>
-                <option value="Camioneta">Camioneta</option>
-                <option value="Toyota Fortuner">Toyota Fortuner</option>
-              </select>
-            </label>
+          <div className="bd-field-row bd-two-fields">
+            <label className="bd-field"><span><Users size={14}/> Número de personas</span><input type="number" min="1" step="1" inputMode="numeric" value={people} onChange={event=>setPeople(event.target.value)} required/></label>
+            <label className="bd-field"><span><CarFront size={14}/> Vehículo preferido</span><select value={vehicle} onChange={event=>setVehicle(event.target.value as Vehicle)}><option value="Camioneta">Camioneta</option><option value="Toyota Fortuner">Toyota Fortuner</option></select></label>
           </div>
-          <div className="bd-form-divider"><span>DATOS PARA CONTACTARTE</span></div>
-          <label className="passenger-field">
-            <span>Nombre completo</span>
-            <input type="text" value={passenger} onChange={event => setPassenger(event.target.value)} placeholder="Escribe tu nombre y apellido" autoComplete="name" maxLength={100} required/>
-          </label>
-          <label className="passenger-field">
-            <span><Phone size={14}/> Número de celular</span>
-            <input type="tel" value={phone} onChange={event => setPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/>
-          </label>
-          <button className="continue-button bd-submit" type="submit" aria-label="Enviar solicitud de viaje por WhatsApp"><MessageCircle size={18}/> Enviar solicitud por WhatsApp <span>→</span></button>
-          {feedback && <p className="booking-feedback" role="status">{feedback}</p>}
-          <p className="terms">No se confirma automáticamente ningún vehículo. Nuestro equipo revisará la disponibilidad y se comunicará contigo.</p>
+          <div className="bd-form-divider"><span>TUS DATOS DE CONTACTO</span></div>
+          <label className="bd-field"><span>Nombre completo</span><input type="text" value={passenger} onChange={event=>setPassenger(event.target.value)} placeholder="Escribe tu nombre y apellido" autoComplete="name" maxLength={100} required/></label>
+          <label className="bd-field"><span><Phone size={14}/> Número de celular</span><input type="tel" value={phone} onChange={event=>setPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/></label>
+          <button className="bd-submit" type="submit"><MessageCircle size={18}/> Enviar solicitud por WhatsApp <span>→</span></button>
+          {feedback&&<p className="bd-feedback" role="status">{feedback}</p>}
+          <p className="bd-privacy">Tu solicitud no confirma automáticamente un vehículo. Te contactaremos para verificar disponibilidad y coordinar los detalles.</p>
         </form>
       </section>
 
-      <section className="booking-card bd-routes-card" id="rutas">
-        <div className="section-heading"><div><span className="step">02</span><h2>Nuestras rutas</h2></div><span className="muted">Salidas diarias</span></div>
-        <p className="bd-intro">Estos son los recorridos que atendemos. Escríbenos para coordinar tu viaje.</p>
+      <section className="bd-booking-wrap bd-routes-panel" id="rutas">
+        <div className="bd-section-heading"><div className="bd-section-icon"><Mountain size={22}/></div><div><span>RECORRIDOS DISPONIBLES</span><h2>Nuestras rutas</h2></div></div>
+        <p className="bd-intro">Atendemos estos destinos con coordinación directa. Consulta disponibilidad para tu recorrido.</p>
         <div className="bd-route-grid">
-          {routeList.map(([from, to]) => (
-            <article className="bd-route-item" key={from + "-" + to}>
-              <span><MapPin size={14}/>{from}</span>
-              <ChevronRight size={16}/>
-              <strong>{to}</strong>
-            </article>
-          ))}
+          {routeList.map(([from,to])=><article className="bd-route-item" key={from+"-"+to}><span><MapPin size={14}/>{from}</span><ChevronRight size={16}/><strong>{to}</strong></article>)}
         </div>
       </section>
 
-      <section className="booking-card bd-fleet-card">
-        <div className="section-heading"><div><span className="step">03</span><h2>Nuestra flota</h2></div><span className="muted">Comodidad en ruta</span></div>
+      <section className="bd-booking-wrap bd-fleet-panel" id="vehiculos">
+        <div className="bd-section-heading"><div className="bd-section-icon"><CarFront size={22}/></div><div><span>COMODIDAD PARA TU RECORRIDO</span><h2>Nuestra flota</h2></div></div>
         <div className="bd-fleet-grid">
-          <article className="bd-fleet-item"><div><CarFront size={25}/></div><strong>Camionetas</strong><span>Para tus recorridos y traslados.</span></article>
-          <article className="bd-fleet-item"><div><CarFront size={25}/></div><strong>Toyota Fortuner</strong><span>Viaja con comodidad y confianza.</span></article>
+          <article className="bd-fleet-item"><div><CarFront size={28}/></div><strong>Camionetas</strong><span>Prácticas y preparadas para conectar nuestros destinos.</span></article>
+          <article className="bd-fleet-item"><div><CarFront size={28}/></div><strong>Toyota Fortuner</strong><span>Espacio y comodidad para tus viajes por carretera.</span></article>
         </div>
       </section>
 
-      <section className="driver-contact">
-        <div className="bd-contact-icon"><ShieldCheck size={24}/></div>
-        <strong>¿Listo para coordinar tu viaje?</strong>
-        <p>Comunícate directamente con Bendición de Dios.</p>
-        <a className="contact-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18}/> WhatsApp · +51 925 073 007</a>
-        <a className="bd-call-link" href="tel:+51925073007"><Phone size={15}/> Llamar al número oficial</a>
+      <section className="bd-contact-card">
+        <div className="bd-contact-mark"><ShieldCheck size={22}/></div>
+        <div><strong>Estamos listos para ayudarte</strong><p>Coordina tu viaje directamente con Bendición de Dios.</p><a href={whatsappUrl} target="_blank" rel="noreferrer">+51 925 073 007</a></div>
+        <a className="bd-contact-button" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Abrir WhatsApp"><MessageCircle size={20}/></a>
       </section>
 
-      <footer className="bd-main-footer"><strong>BENDICIÓN DE DIOS</strong><span>Que Dios acompañe cada camino.</span><small>Servicio de transporte y viajes</small></footer>
+      <footer className="bd-footer"><strong>BENDICIÓN DE DIOS</strong><span>Que Dios acompañe cada camino.</span><span>Servicio de transporte y viajes</span></footer>
     </main>
   );
 }
