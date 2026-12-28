@@ -178,7 +178,7 @@ export default function App() {
         <form className="bd-form" onSubmit={submitRequest}>
           <div className="bd-field-row">
             <label className="bd-field"><span><MapPin size={14}/> Lugar de salida</span><select value={origin} onChange={event=>changeOrigin(event.target.value)}>{Object.keys(destinations).map(place=><option key={place} value={place}>{place}</option>)}</select></label>
-            <div className="bd-swap-icon"><ArrowLeftRight size={20}/></div>
+            <button className="bd-swap-icon" type="button" aria-label="Intercambiar salida y llegada" title="Intercambiar salida y llegada" onClick={()=>{const nextOrigin=destination;const nextDestination=origin;setOrigin(nextOrigin);setDestination(nextDestination);setFeedback("");}}><ArrowLeftRight size={20}/></button>
             <label className="bd-field"><span><MapPin size={14}/> Lugar de llegada</span><select value={destination} onChange={event=>{setDestination(event.target.value);setFeedback("");}}>{destinationOptions.map(place=><option key={place} value={place}>{place}</option>)}</select></label>
           </div>
           <div className="bd-field-row bd-two-fields">
