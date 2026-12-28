@@ -59,6 +59,7 @@ export default function App() {
   const [passenger, setPassenger] = useState("");
   const [phone, setPhone] = useState("");
   const [feedback, setFeedback] = useState("");
+  const [activeStep, setActiveStep] = useState(1);
 
   const destinationOptions = useMemo(() => destinations[origin] || [], [origin]);
 
@@ -113,7 +114,7 @@ export default function App() {
             <img src="https://raw.githubusercontent.com/LeoNiquin/Bendicion-De-Dios/main/IMG-20261228-WA0013.jpg" alt="Toyota negra de Bendición de Dios" />
             <div className="welcome-photo-caption">CADA CAMINO, UNA BENDICIÓN</div>
           </div>
-          <div className="welcome-kicker"><Sparkles size={13}/> VIAJA CON TRANQUILIDAD</div>
+          <div className="welcome-kicker"><ShieldCheck size={17}/> VIAJA CON TRANQUILIDAD</div>
           <h1>Tu camino,<br/><em>en buenas manos.</em></h1>
           <p>Conectamos destinos con un servicio cercano y confiable. Cuéntanos tu recorrido y coordinaremos contigo la disponibilidad del vehículo.</p>
           <div className="welcome-route"><MapPin size={17}/> Huamachuco · Chagual · Patas · Retamas · Tayabamba · Trujillo <ShieldCheck size={18}/></div>
@@ -139,7 +140,7 @@ export default function App() {
 
       <section className="bd-hero" id="inicio">
         <div className="bd-hero-copy">
-          <span className="bd-eyebrow"><Sparkles size={14}/> VIAJA CON CONFIANZA</span>
+          <span className="bd-eyebrow"><ShieldCheck size={16}/> VIAJA CON TRANQUILIDAD</span>
           <h1>Tu camino,<br/><em>en buenas manos.</em></h1>
           <p>Conectamos tus destinos con un servicio cercano, cómodo y confiable. Cuéntanos tu recorrido y coordinaremos contigo la disponibilidad del vehículo.</p>
           <div className="bd-daily-note"><span className="bd-pulse"/> Salidas diarias · Coordinación directa</div>
@@ -171,28 +172,39 @@ export default function App() {
         </div>
         <p className="bd-intro">Completa estos datos. Tu solicitud se enviará por WhatsApp y nuestro equipo confirmará la disponibilidad contigo.</p>
         <form className="bd-form bd-reservation-form" onSubmit={submitRequest}>
-          <section className="bd-form-section">
+          <nav className="bd-step-nav" aria-label="Pasos de solicitud">
+            {[1,2,3].map((step)=><button key={step} type="button" className={activeStep===step?"active":""} aria-current={activeStep===step?"step":undefined} onClick={()=>{setActiveStep(step);setFeedback("");}}>
+              <span>{step===1?<MapPin size={16}/>:step===2?<Users size={16}/>:<Phone size={16}/>}</span>
+              <b>{step===1?"Recorrido":step===2?"Detalles":"Tus datos"}</b>
+            </button>)}
+          </nav>
+          {activeStep===1&&<section className="bd-form-section">
             <div className="bd-form-section-title"><span className="bd-form-step">01</span><div><strong>Tu recorrido</strong><small>Indica desde dónde sales y a dónde vas.</small></div></div>
             <div className="bd-field-row">
               <label className="bd-field"><span><MapPin size={14}/> Lugar de salida</span><select value={origin} onChange={event=>changeOrigin(event.target.value)}>{Object.keys(destinations).map(place=><option key={place} value={place}>{place}</option>)}</select></label>
               <button className="bd-swap-icon" type="button" aria-label="Intercambiar salida y llegada" title="Intercambiar salida y llegada" onClick={()=>{const nextOrigin=destination;const nextDestination=origin;setOrigin(nextOrigin);setDestination(nextDestination);setFeedback("");}}><ArrowLeftRight size={20}/></button>
               <label className="bd-field"><span><MapPin size={14}/> Lugar de llegada</span><select value={destination} onChange={event=>{setDestination(event.target.value);setFeedback("");}}>{destinationOptions.map(place=><option key={place} value={place}>{place}</option>)}</select></label>
             </div>
-          </section>
-          <section className="bd-form-section">
+          </section>}
+          {activeStep===2&&<section className="bd-form-section">
             <div className="bd-form-section-title"><span className="bd-form-step">02</span><div><strong>Detalles del viaje</strong><small>Cuántas personas viajan y qué vehículo prefieres.</small></div></div>
             <div className="bd-field-row bd-two-fields">
               <label className="bd-field"><span><Users size={14}/> Número de personas</span><input type="number" min="1" step="1" inputMode="numeric" value={people} onChange={event=>setPeople(event.target.value)} required/></label>
               <label className="bd-field"><span><CarFront size={14}/> Vehículo preferido</span><select value={vehicle} onChange={event=>setVehicle(event.target.value as Vehicle)}><option value="Camioneta">Camioneta</option><option value="Toyota Fortuner">Toyota Fortuner</option></select></label>
             </div>
             <p className="bd-vehicle-note">El vehículo que elijas es de preferencia. Nuestro equipo confirmará la disponibilidad contigo por WhatsApp.</p>
-          </section>
-          <section className="bd-form-section">
+          </section>}
+          {activeStep===3&&<section className="bd-form-section">
             <div className="bd-form-section-title"><span className="bd-form-step">03</span><div><strong>Tus datos</strong><small>Así podremos comunicarnos contigo.</small></div></div>
             <label className="bd-field"><span>Nombre completo</span><input type="text" value={passenger} onChange={event=>setPassenger(event.target.value)} placeholder="Escribe tu nombre y apellido" autoComplete="name" maxLength={100} required/></label>
             <label className="bd-field"><span><Phone size={14}/> Número de celular</span><input type="tel" value={phone} onChange={event=>setPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/></label>
-          </section>
-          <button className="bd-submit" type="submit"><MessageCircle size={18}/> Enviar solicitud por WhatsApp <span>→</span></button>
+          </section>}
+          <div className="bd-step-actions">
+            {activeStep>1&&<button className="bd-step-back" type="button" onClick={()=>{setActiveStep(step=>step-1);setFeedback("");}}>← Anterior</button>}
+            {activeStep<3
+              ? <button className="bd-step-next" type="button" onClick={()=>{setActiveStep(step=>step+1);setFeedback("");}}>Continuar <span>→</span></button>
+              : <button className="bd-submit" type="submit"><MessageCircle size={18}/> Enviar solicitud por WhatsApp <span>→</span></button>}
+          </div>
           {feedback&&<p className="bd-feedback" role="status">{feedback}</p>}
           <p className="bd-privacy">Tu solicitud no confirma automáticamente un vehículo. Te contactaremos para verificar disponibilidad y coordinar los detalles.</p>
         </form>
