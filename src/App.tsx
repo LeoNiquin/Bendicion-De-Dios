@@ -56,8 +56,6 @@ export default function App() {
   const [requestType, setRequestType] = useState<"routes" | "national">("routes");
   const [nationalOrigin, setNationalOrigin] = useState("");
   const [nationalDestination, setNationalDestination] = useState("");
-  const [nationalPeople, setNationalPeople] = useState("1");
-  const [nationalVehicle, setNationalVehicle] = useState<Vehicle>("Camioneta");
   const [nationalPassenger, setNationalPassenger] = useState("");
   const [nationalPhone, setNationalPhone] = useState("");
   const [nationalFeedback, setNationalFeedback] = useState("");
@@ -96,9 +94,8 @@ export default function App() {
 
   function submitNationalQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const count = Number(nationalPeople);
-    if (!nationalOrigin.trim() || !nationalDestination.trim() || !nationalPassenger.trim() || !nationalPhone.trim() || !Number.isInteger(count) || count < 1) {
-      setNationalFeedback("Completa todos los datos y revisa la cantidad de personas.");
+    if (!nationalOrigin.trim() || !nationalDestination.trim() || !nationalPassenger.trim() || !nationalPhone.trim()) {
+      setNationalFeedback("Completa todos los datos para continuar.");
       return;
     }
     const message = [
@@ -106,8 +103,6 @@ export default function App() {
       "",
       "Lugar de salida: " + nationalOrigin.trim(),
       "Destino: " + nationalDestination.trim(),
-      "Cantidad de personas: " + count,
-      "Vehículo preferido: " + nationalVehicle,
       "Nombre: " + nationalPassenger.trim(),
       "Celular: " + nationalPhone.trim(),
       "",
@@ -212,14 +207,6 @@ export default function App() {
             <div className="bd-form-section-title"><span className="bd-form-step">01</span><div><strong>¿A dónde deseas viajar?</strong><small>Puedes indicar cualquier ciudad, distrito o localidad del Perú.</small></div></div>
             <label className="bd-field"><span><MapPin size={14}/> Lugar de salida</span><input value={nationalOrigin} onChange={event=>setNationalOrigin(event.target.value)} placeholder="Ej. Huamachuco, La Libertad" maxLength={120} required/></label>
             <label className="bd-field"><span><MapPin size={14}/> Destino</span><input value={nationalDestination} onChange={event=>setNationalDestination(event.target.value)} placeholder="Ej. Lima, Perú" maxLength={120} required/></label>
-          </div>
-          <div className="bd-form-section">
-            <div className="bd-form-section-title"><span className="bd-form-step">02</span><div><strong>Detalles de la carrera</strong><small>Indica cuántas personas viajarán y tu vehículo preferido.</small></div></div>
-            <div className="bd-field-row bd-two-fields">
-              <label className="bd-field"><span><Users size={14}/> Número de personas</span><input type="number" min="1" step="1" inputMode="numeric" value={nationalPeople} onChange={event=>setNationalPeople(event.target.value)} required/></label>
-              <label className="bd-field"><span><CarFront size={14}/> Vehículo preferido</span><select value={nationalVehicle} onChange={event=>setNationalVehicle(event.target.value as Vehicle)}><option value="Camioneta">Camioneta</option><option value="Toyota Fortuner">Toyota Fortuner</option></select></label>
-            </div>
-            <p className="bd-national-note">El precio no es automático ni está fijado en la página. El conductor y tú acordarán el costo y los detalles directamente por WhatsApp.</p>
           </div>
           <div className="bd-form-section">
             <div className="bd-form-section-title"><span className="bd-form-step">03</span><div><strong>Tus datos</strong><small>Para que el conductor pueda comunicarse contigo.</small></div></div>
