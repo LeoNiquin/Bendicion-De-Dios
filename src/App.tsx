@@ -275,8 +275,6 @@ export default function App() {
           {feedback&&<p className="bd-feedback" role="status">{feedback}</p>}
           <p className="bd-privacy">Tu solicitud no confirma automáticamente un vehículo. Te contactaremos para verificar disponibilidad y coordinar los detalles.</p>
         </form>
-      </section>
-
       </section>}
 
       <section className="bd-contact-card">
