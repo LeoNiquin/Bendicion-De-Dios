@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowLeftRight, CarFront, ChevronRight, MapPin,
+  ArrowLeftRight, CarFront, MapPin,
   MessageCircle, Mountain, Phone, ShieldCheck, Sparkles, Users
 } from "lucide-react";
 
@@ -15,14 +15,6 @@ const destinations: Record<string, string[]> = {
   Trujillo: ["Retamas", "Patas"]
 };
 
-const routeList = [
-  ["Huamachuco", "Chagual"], ["Huamachuco", "Patas"],
-  ["Huamachuco", "Retamas"], ["Huamachuco", "Tayabamba"],
-  ["Chagual", "Huamachuco"], ["Patas", "Huamachuco"],
-  ["Patas", "Trujillo"], ["Retamas", "Huamachuco"],
-  ["Retamas", "Trujillo"], ["Tayabamba", "Huamachuco"],
-  ["Trujillo", "Retamas"], ["Trujillo", "Patas"]
-] as const;
 
 type Vehicle = "Camioneta" | "Toyota Fortuner";
 
@@ -208,16 +200,6 @@ export default function App() {
           {feedback&&<p className="bd-feedback" role="status">{feedback}</p>}
           <p className="bd-privacy">Tu solicitud no confirma automáticamente un vehículo. Te contactaremos para verificar disponibilidad y coordinar los detalles.</p>
         </form>
-      </section>
-
-      <section className="bd-booking-wrap bd-routes-panel" id="rutas">
-        <div className="bd-section-heading"><div className="bd-section-icon"><Mountain size={22}/></div><div><span>RECORRIDOS DISPONIBLES</span><h2>Nuestras rutas</h2></div></div>
-        <p className="bd-intro">Atendemos estos destinos con coordinación directa. Consulta disponibilidad para tu recorrido.</p>
-        <div className="bd-route-grid bd-route-buttons">
-          {routeList.map(([from,to])=><button className="bd-route-item bd-route-button" type="button" key={from+"-"+to} onClick={()=>{setOrigin(from);setDestination(to);setActiveStep(1);setFeedback("Recorrido seleccionado. Continúa con tu solicitud.");document.getElementById("solicitar")?.scrollIntoView({behavior:"smooth",block:"start"});}}>
-            <span className="bd-route-origin"><MapPin size={15}/>{from}</span><ChevronRight size={18}/><strong>{to}</strong><small>Elegir ruta <span>↗</span></small>
-          </button>)}
-        </div>
       </section>
 
       <section className="bd-contact-card">
