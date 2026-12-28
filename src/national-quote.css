@@ -1,1 +1,13 @@
 .bd-trip-choice{max-width:1040px;margin:34px auto 0;padding:0 24px}.bd-trip-choice-heading>span{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--bd-gold,#c18b2e)}.bd-trip-choice-heading h2{font:800 23px Manrope,sans-serif;color:#f4f7fa;margin:7px 0 16px}.bd-trip-choice-options{display:grid;grid-template-columns:1fr 1fr;gap:13px}.bd-trip-option{display:flex;align-items:center;gap:13px;text-align:left;padding:17px 18px;border:1px solid #ffffff24;border-radius:15px;background:#ffffff0b;color:#eaf0f5;cursor:pointer;transition:.2s}.bd-trip-option>svg{flex:none;color:#d6a84c}.bd-trip-option span{display:flex;flex-direction:column;gap:5px}.bd-trip-option strong{font-size:13px}.bd-trip-option small{font-size:11px;color:#aebdca}.bd-trip-option.active{border-color:#d6a84c;background:#d6a84c18;box-shadow:0 0 0 1px #d6a84c35}.bd-national-quote{margin-top:22px}.bd-national-quote .bd-form-section+.bd-form-section{margin-top:24px}.bd-national-note{margin:14px 0 0;padding:13px 15px;border-radius:10px;background:#fff7e8;color:#79551d;font-size:12px;line-height:1.6}.bd-national-submit{margin-top:22px}.bd-national-quote .bd-field{margin-top:14px}.bd-national-quote .bd-field-row .bd-field{margin-top:0}@media(max-width:600px){.bd-trip-choice{padding:0 16px;margin-top:25px}.bd-trip-choice-options{grid-template-columns:1fr}.bd-trip-choice-heading h2{font-size:20px}.bd-trip-option{padding:15px}}
+
+/* Selector de servicio: contraste visible en pantallas claras y móviles */
+.bd-trip-choice{position:relative;z-index:2;display:block!important;visibility:visible!important;opacity:1!important}
+.bd-trip-choice-heading>span{display:block;color:#8a672b!important}
+.bd-trip-choice-heading h2{color:#173b48!important}
+.bd-trip-choice-options{display:grid!important}
+.bd-trip-option{background:#fff!important;color:#173b48!important;border:1px solid #cbd8d8!important;min-height:76px}
+.bd-trip-option strong{color:#173b48!important}
+.bd-trip-option small{color:#526b73!important}
+.bd-trip-option.active{border-color:#bd9140!important;background:#fff8e9!important}
+.bd-trip-option>svg{color:#98702c!important}
+@media(max-width:600px){.bd-trip-choice-options{grid-template-columns:1fr!important}.bd-trip-choice{margin-top:25px!important}}
