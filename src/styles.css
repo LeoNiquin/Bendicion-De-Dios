@@ -3709,7 +3709,7 @@ body{margin:0;min-width:320px;background:#eef2f5}
 .bd-two-fields{grid-template-columns:1fr 1fr}
 .bd-field{display:grid;gap:8px;min-width:0}
 .bd-field>span{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:850;color:#435d64}
-.bd-field input,.bd-field select{width:100%;box-sizing:border-box;min-height:48px;padding:0 13px;border:1px solid #d9e1de;border-radius:12px;background:#fbfcfa;color:#193644;font:600 13px inherit;outline:none}
+.bd-field input,.bd-field select{width:100%;box-sizing:border-box;min-height:48px;padding:0 13px;border:1px solid #d9e1de;border-radius:12px;background:#fbfcfa;color:#193644;font:inherit;font-size:13px;font-weight:600;outline:none}
 .bd-field input:focus,.bd-field select:focus{border-color:#a68b57;box-shadow:0 0 0 3px #c7ad7530}
 .bd-swap-icon{height:48px;display:grid;place-items:center;color:#a88b55}
 .bd-form-divider{display:flex;align-items:center;gap:12px;margin:3px 0 0;color:#a58a58;font-size:9px;font-weight:900;letter-spacing:.18em}
