@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "src/styles.css"
       - "public/**"
       - "index.html"
       - "package.json"
