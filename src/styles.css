@@ -3796,3 +3796,129 @@ body{margin:0;min-width:320px;background:#eef2f5}
 .bd-main-footer span{font-size:11px}
 .bd-main-footer small{font-size:9px;color:#7f94a8}
 @media(max-width:520px){.bd-form-grid{grid-template-columns:1fr}.bd-route-grid{grid-template-columns:1fr}.bd-fleet-grid{grid-template-columns:1fr}.bd-route-item{padding:12px}.hero-route{flex-wrap:wrap;line-height:1.7}.app-shell{padding-left:13px;padding-right:13px}}
+
+
+/* BENDICION DE DIOS — acabado visual y bienvenida independiente */
+.web-passenger-welcome,
+body[data-season] .web-passenger-welcome,
+body[data-season="christmas"] .web-passenger-welcome{
+  min-height:100svh!important;
+  padding:18px 16px 24px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:14px!important;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(221,190,125,.24),transparent 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(91,139,132,.26),transparent 36%),
+    linear-gradient(145deg,#0b2637 0%,#174653 52%,#172f3c 100%)!important;
+  background-attachment:scroll!important;
+}
+.web-passenger-welcome .welcome-top{
+  width:min(100%,520px)!important;
+  color:#f6e6bd!important;
+}
+.web-passenger-welcome .welcome-top strong{color:#fff!important;letter-spacing:.14em!important}
+.web-passenger-welcome .welcome-top span,
+.web-passenger-welcome .welcome-top small{color:#e5c98c!important}
+.web-passenger-welcome .welcome-logo{
+  background:linear-gradient(145deg,#e8d3a1,#b18a4d)!important;
+  color:#163747!important;
+  box-shadow:0 8px 24px #0004!important;
+}
+.web-passenger-welcome .welcome-content{
+  width:min(100%,520px)!important;
+  flex:0 0 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  gap:16px!important;
+  margin:0!important;
+  padding:20px!important;
+  border:1px solid rgba(232,207,153,.36)!important;
+  border-radius:26px!important;
+  background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.15)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  backdrop-filter:blur(16px)!important;
+}
+.web-passenger-welcome .welcome-scripture{
+  order:0!important;
+  width:100%!important;
+  min-height:142px!important;
+  margin:0!important;
+  padding:18px!important;
+  transform:none!important;
+  border:1px solid rgba(238,205,137,.65)!important;
+  border-radius:20px!important;
+  background:linear-gradient(135deg,rgba(8,31,47,.82),rgba(29,73,78,.74))!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2)!important;
+}
+.web-passenger-welcome .welcome-scripture p{color:#fff!important;font-size:clamp(18px,4.7vw,24px)!important;line-height:1.35!important}
+.web-passenger-welcome .welcome-scripture strong,
+.web-passenger-welcome .welcome-scripture .scripture-subtitle{color:#f1d69a!important}
+.web-passenger-welcome .welcome-kicker,
+.web-passenger-welcome .welcome-content>h1,
+.web-passenger-welcome .welcome-content>p,
+.web-passenger-welcome .welcome-route,
+.web-passenger-welcome .welcome-thanks{display:initial!important;visibility:visible!important;opacity:1!important}
+.web-passenger-welcome .welcome-kicker{color:#f0d69d!important;margin:2px 0 -8px!important}
+.web-passenger-welcome .welcome-content h1{color:#fff!important;font-size:clamp(34px,8vw,46px)!important;line-height:1.05!important;margin:0!important;text-shadow:none!important}
+.web-passenger-welcome .welcome-content h1 em{color:#f0d69d!important}
+.web-passenger-welcome .welcome-content>p{color:#dce8e7!important;font-weight:500!important;text-shadow:none!important;font-size:13px!important;line-height:1.65!important;margin:0!important}
+.web-passenger-welcome .welcome-photo{
+  min-height:118px!important;
+  margin:0!important;
+  border:1px solid rgba(238,205,137,.3)!important;
+  border-radius:17px!important;
+  overflow:hidden!important;
+  background:linear-gradient(145deg,#294f55,#132e40)!important;
+}
+.web-passenger-welcome .welcome-mountains{opacity:.9}
+.web-passenger-welcome .welcome-route{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding:10px 12px!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  border-radius:13px!important;
+  color:#edf4ed!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+  text-shadow:none!important;
+}
+.web-passenger-welcome .welcome-start{
+  width:100%!important;
+  min-height:54px!important;
+  margin:0!important;
+  border-radius:15px!important;
+  background:linear-gradient(110deg,#b58c4d,#e5cd91)!important;
+  color:#142f3c!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.22)!important;
+}
+.web-passenger-welcome .welcome-thanks{color:#dce8e7!important;font-size:10px!important;text-align:center!important;text-shadow:none!important}
+.web-passenger-welcome>footer{display:block!important;color:#c4d5d1!important;font-size:9px!important;text-align:center!important;text-shadow:none!important}
+.bd-routes-panel,.bd-fleet-panel{max-width:900px!important}
+.bd-routes-panel .bd-route-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.bd-routes-panel .bd-route-item{min-height:54px;border-radius:14px;box-shadow:0 5px 14px rgba(21,49,57,.045)}
+.bd-fleet-panel .bd-fleet-grid{gap:16px}
+.bd-fleet-panel .bd-fleet-item{min-height:145px;justify-content:center;border-radius:18px;box-shadow:0 10px 26px rgba(21,49,57,.055)}
+.bd-fleet-panel .bd-fleet-item>div{width:52px;height:52px;border-radius:16px}
+.bd-app .bd-booking-wrap{box-shadow:0 18px 48px rgba(17,48,58,.09)}
+.bd-app .bd-header-contact{transition:transform .2s,background .2s}
+.bd-app .bd-header-contact:hover{transform:translateY(-2px);background:#fff}
+.bd-app .bd-contact-card{box-shadow:0 10px 28px rgba(17,48,58,.055)}
+@media(max-width:700px){
+  .bd-routes-panel .bd-route-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .web-passenger-welcome .welcome-content{padding:16px!important;gap:13px!important}
+}
+@media(max-width:390px){
+  .bd-routes-panel .bd-route-grid{grid-template-columns:1fr!important}
+}
+body[data-palette="electrico"] .bd-hero{background:linear-gradient(115deg,#102d3c,#174b55 56%,#426b69)}
+body[data-palette="esmeralda"] .bd-hero{background:linear-gradient(115deg,#102e2a,#1c6250 56%,#668b68)}
+body[data-palette="violeta"] .bd-hero{background:linear-gradient(115deg,#241d3d,#4d3d70 56%,#79678c)}
+body[data-palette="cacao"] .bd-hero{background:linear-gradient(115deg,#33251e,#6b4935 56%,#a17b58)}
+body[data-palette="naranja"] .bd-hero{background:linear-gradient(115deg,#3b281d,#92512b 56%,#c28a4d)}
+body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#813b45 56%,#b66c63)}
