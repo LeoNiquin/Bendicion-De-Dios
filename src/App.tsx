@@ -83,7 +83,7 @@ export default function App() {
       "Nombre: " + passenger.trim(),
       "",
       "Por favor, confirmen la disponibilidad del vehículo. ¡Muchas gracias!"
-    ].join("\n");
+    ].join(String.fromCharCode(10));
     const url = "https://wa.me/" + PHONE_NUMBER + "?text=" + encodeURIComponent(message);
     window.open(url, "_blank", "noopener,noreferrer");
     setFeedback("Tu solicitud está preparada. Bendición de Dios confirmará la disponibilidad por WhatsApp.");
@@ -103,7 +103,7 @@ export default function App() {
       "Nombre: " + nationalPassenger.trim(),
       "",
       "Quedo atento(a) a su respuesta para coordinar los detalles del viaje. Muchas gracias."
-    ].join("\n");
+    ].join(String.fromCharCode(10));
     window.open("https://wa.me/" + PHONE_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
     setNationalFeedback("Tu solicitud de cotización está preparada. El conductor coordinará contigo por WhatsApp el precio y los detalles.");
   }
