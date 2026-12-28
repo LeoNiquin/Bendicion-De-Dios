@@ -102,7 +102,7 @@ export default function App() {
       return;
     }
     const message = [
-      "¡Hola! Quiero cotizar una carrera nacional con Bendición de Dios.",
+      "Buen día. Quisiera contratar un servicio de carrera a otro destino. ¿Podrían darme información?",
       "",
       "Lugar de salida: " + nationalOrigin.trim(),
       "Destino: " + nationalDestination.trim(),
