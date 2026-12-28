@@ -4003,8 +4003,9 @@ body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#81
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 56%;
+  object-fit: contain;
+  object-position: center center;
+  background: #071e2b;
 }
 .bd-vehicle-photo {
   min-height: 290px;
