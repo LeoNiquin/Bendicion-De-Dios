@@ -3982,3 +3982,15 @@ body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#81
 .bd-fleet-item>strong{font-size:14px}
 .bd-fleet-item>span{max-width:38ch}
 .bd-art-label{letter-spacing:1px}
+
+
+.bd-vehicle-note{
+  margin:-5px 0 17px;
+  padding:10px 13px;
+  border-left:3px solid #c69a55;
+  border-radius:0 10px 10px 0;
+  background:rgba(238,225,201,.34);
+  color:#68798a;
+  font-size:11px;
+  line-height:1.55;
+}
