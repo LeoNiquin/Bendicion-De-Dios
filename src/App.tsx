@@ -3,6 +3,7 @@ import {
   ArrowLeftRight, CarFront, MapPin,
   MessageCircle, Mountain, Phone, ShieldCheck, Sparkles, Users
 } from "lucide-react";
+import "./national-quote.css";
 
 const PHONE_NUMBER = "51925073007";
 
@@ -52,6 +53,14 @@ export default function App() {
   const [phone, setPhone] = useState("");
   const [feedback, setFeedback] = useState("");
   const [activeStep, setActiveStep] = useState(1);
+  const [requestType, setRequestType] = useState<"routes" | "national">("routes");
+  const [nationalOrigin, setNationalOrigin] = useState("");
+  const [nationalDestination, setNationalDestination] = useState("");
+  const [nationalPeople, setNationalPeople] = useState("1");
+  const [nationalVehicle, setNationalVehicle] = useState<Vehicle>("Camioneta");
+  const [nationalPassenger, setNationalPassenger] = useState("");
+  const [nationalPhone, setNationalPhone] = useState("");
+  const [nationalFeedback, setNationalFeedback] = useState("");
 
   const destinationOptions = useMemo(() => destinations[origin] || [], [origin]);
 
@@ -83,6 +92,29 @@ export default function App() {
     const url = "https://wa.me/" + PHONE_NUMBER + "?text=" + encodeURIComponent(message);
     window.open(url, "_blank", "noopener,noreferrer");
     setFeedback("Tu solicitud está preparada. Bendición de Dios confirmará la disponibilidad por WhatsApp.");
+  }
+
+  function submitNationalQuote(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const count = Number(nationalPeople);
+    if (!nationalOrigin.trim() || !nationalDestination.trim() || !nationalPassenger.trim() || !nationalPhone.trim() || !Number.isInteger(count) || count < 1) {
+      setNationalFeedback("Completa todos los datos y revisa la cantidad de personas.");
+      return;
+    }
+    const message = [
+      "¡Hola! Quiero cotizar una carrera nacional con Bendición de Dios.",
+      "",
+      "Lugar de salida: " + nationalOrigin.trim(),
+      "Destino: " + nationalDestination.trim(),
+      "Cantidad de personas: " + count,
+      "Vehículo preferido: " + nationalVehicle,
+      "Nombre: " + nationalPassenger.trim(),
+      "Celular: " + nationalPhone.trim(),
+      "",
+      "Deseo coordinar por WhatsApp la disponibilidad y el precio de la carrera."
+    ].join("\\n");
+    window.open("https://wa.me/" + PHONE_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+    setNationalFeedback("Tu solicitud de cotización está preparada. El conductor coordinará contigo por WhatsApp el precio y los detalles.");
   }
 
   const whatsappUrl = "https://wa.me/" + PHONE_NUMBER;
@@ -157,7 +189,50 @@ export default function App() {
         {["Huamachuco","Chagual","Patas","Retamas","Tayabamba","Trujillo"].map((place,index)=><React.Fragment key={place}>{index>0&&<i/>}<div>{place}</div></React.Fragment>)}
       </nav>
 
-      <section className="bd-booking-wrap" id="solicitar">
+      <section className="bd-trip-choice" aria-label="Tipo de servicio">
+        <div className="bd-trip-choice-heading"><span>ELIGE TU SERVICIO</span><h2>¿Qué viaje necesitas?</h2></div>
+        <div className="bd-trip-choice-options">
+          <button type="button" className={requestType === "routes" ? "bd-trip-option active" : "bd-trip-option"} onClick={() => {setRequestType("routes");setNationalFeedback("");}}>
+            <MapPin size={21}/><span><strong>Rutas habituales</strong><small>Huamachuco y destinos conectados</small></span>
+          </button>
+          <button type="button" className={requestType === "national" ? "bd-trip-option active" : "bd-trip-option"} onClick={() => {setRequestType("national");setNationalFeedback("");}}>
+            <CarFront size={22}/><span><strong>Cotizar carrera nacional</strong><small>Viajes a cualquier lugar del Perú</small></span>
+          </button>
+        </div>
+      </section>
+
+      {requestType === "national" && <section className="bd-booking-wrap bd-national-quote" id="cotizar">
+        <div className="bd-section-heading">
+          <div className="bd-section-icon"><CarFront size={22}/></div>
+          <div><span>VIAJES A NIVEL NACIONAL</span><h2>Cotiza tu carrera</h2></div>
+        </div>
+        <p className="bd-intro">Escribe cualquier lugar de salida y destino del Perú. Envía tu solicitud y coordina directamente con el conductor por WhatsApp.</p>
+        <form className="bd-form" onSubmit={submitNationalQuote}>
+          <div className="bd-form-section">
+            <div className="bd-form-section-title"><span className="bd-form-step">01</span><div><strong>¿A dónde deseas viajar?</strong><small>Puedes indicar cualquier ciudad, distrito o localidad del Perú.</small></div></div>
+            <label className="bd-field"><span><MapPin size={14}/> Lugar de salida</span><input value={nationalOrigin} onChange={event=>setNationalOrigin(event.target.value)} placeholder="Ej. Huamachuco, La Libertad" maxLength={120} required/></label>
+            <label className="bd-field"><span><MapPin size={14}/> Destino</span><input value={nationalDestination} onChange={event=>setNationalDestination(event.target.value)} placeholder="Ej. Lima, Perú" maxLength={120} required/></label>
+          </div>
+          <div className="bd-form-section">
+            <div className="bd-form-section-title"><span className="bd-form-step">02</span><div><strong>Detalles de la carrera</strong><small>Indica cuántas personas viajarán y tu vehículo preferido.</small></div></div>
+            <div className="bd-field-row bd-two-fields">
+              <label className="bd-field"><span><Users size={14}/> Número de personas</span><input type="number" min="1" step="1" inputMode="numeric" value={nationalPeople} onChange={event=>setNationalPeople(event.target.value)} required/></label>
+              <label className="bd-field"><span><CarFront size={14}/> Vehículo preferido</span><select value={nationalVehicle} onChange={event=>setNationalVehicle(event.target.value as Vehicle)}><option value="Camioneta">Camioneta</option><option value="Toyota Fortuner">Toyota Fortuner</option></select></label>
+            </div>
+            <p className="bd-national-note">El precio no es automático ni está fijado en la página. El conductor y tú acordarán el costo y los detalles directamente por WhatsApp.</p>
+          </div>
+          <div className="bd-form-section">
+            <div className="bd-form-section-title"><span className="bd-form-step">03</span><div><strong>Tus datos</strong><small>Para que el conductor pueda comunicarse contigo.</small></div></div>
+            <label className="bd-field"><span>Nombre completo</span><input value={nationalPassenger} onChange={event=>setNationalPassenger(event.target.value)} placeholder="Escribe tu nombre y apellido" autoComplete="name" maxLength={100} required/></label>
+            <label className="bd-field"><span><Phone size={14}/> Número de celular</span><input type="tel" value={nationalPhone} onChange={event=>setNationalPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/></label>
+          </div>
+          <button className="bd-submit bd-national-submit" type="submit"><MessageCircle size={18}/> Enviar para cotizar por WhatsApp <span>→</span></button>
+          {nationalFeedback&&<p className="bd-feedback" role="status">{nationalFeedback}</p>}
+          <p className="bd-privacy">Enviar esta solicitud no confirma una reserva. La disponibilidad y el precio se coordinarán directamente con el conductor.</p>
+        </form>
+      </section>}
+
+      {requestType === "routes" && <section className="bd-booking-wrap" id="solicitar">
         <div className="bd-section-heading">
           <div className="bd-section-icon"><MapPin size={22}/></div>
           <div><span>COORDINA TU RECORRIDO</span><h2>Solicita tu viaje</h2></div>
@@ -201,6 +276,8 @@ export default function App() {
           <p className="bd-privacy">Tu solicitud no confirma automáticamente un vehículo. Te contactaremos para verificar disponibilidad y coordinar los detalles.</p>
         </form>
       </section>
+
+      </section>}
 
       <section className="bd-contact-card">
         <div className="bd-contact-mark"><ShieldCheck size={22}/></div>
