@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   ArrowLeftRight, CarFront, ChevronRight, MapPin,
   MessageCircle, Mountain, Phone, ShieldCheck, Sparkles, Users
@@ -28,6 +28,30 @@ type Vehicle = "Camioneta" | "Toyota Fortuner";
 
 export default function App() {
   const [started, setStarted] = useState(false);
+  const [scriptureIndex, setScriptureIndex] = useState(0);
+  const welcomeVerses = [
+    { text: "Jehová guardará tu salida y tu entrada", reference: "SALMO 121:8" },
+    { text: "El Señor es mi pastor; nada me faltará", reference: "SALMO 23:1" },
+    { text: "Fíate de Jehová de todo tu corazón", reference: "PROVERBIOS 3:5" },
+    { text: "No temas, porque yo estoy contigo", reference: "ISAÍAS 41:10" },
+    { text: "Encomienda a Jehová tu camino", reference: "SALMO 37:5" },
+    { text: "El camino de Dios es perfecto", reference: "SALMO 18:30" }
+  ];
+  const currentVerse = welcomeVerses[scriptureIndex];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setScriptureIndex(index => (index + 1) % welcomeVerses.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const palettes = ["electrico", "esmeralda", "violeta", "cacao", "naranja", "rojo"];
+    const selected = palettes[Math.floor(Math.random() * palettes.length)];
+    document.body.setAttribute("data-palette", selected);
+    return () => document.body.removeAttribute("data-palette");
+  }, []);
   const [origin, setOrigin] = useState("Huamachuco");
   const [destination, setDestination] = useState("Chagual");
   const [people, setPeople] = useState("1");
@@ -72,13 +96,19 @@ export default function App() {
 
   if (!started) {
     return (
-      <main className="welcome-screen">
+      <main className="welcome-screen web-passenger-welcome">
         <div className="welcome-top">
           <div className="welcome-logo"><Mountain size={25}/></div>
           <div><strong>BENDICIÓN DE DIOS</strong><br/><span>TRANSPORTE Y VIAJES</span></div>
           <small>SERVICIO DE CONFIANZA</small>
         </div>
         <section className="welcome-content">
+          <div className="welcome-scripture" key={scriptureIndex} aria-live="polite">
+            <span className="scripture-ornament">✦</span>
+            <p>“{currentVerse.text}”</p>
+            <strong>{currentVerse.reference}</strong>
+            <span className="scripture-subtitle">QUE DIOS ACOMPAÑE CADA CAMINO</span>
+          </div>
           <div className="welcome-photo">
             <div className="welcome-mountains"/>
             <div className="welcome-road"/>
