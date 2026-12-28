@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowLeftRight, CarFront, ChevronRight, MapPin,
+  ArrowLeftRight, Car, CarFront, ChevronRight, MapPin,
   MessageCircle, Mountain, Phone, ShieldCheck, Sparkles, Users
 } from "lucide-react";
 
@@ -151,7 +151,7 @@ export default function App() {
           <div className="bd-mountain bd-mountain-front"/>
           <div className="bd-road"/>
           <div className="bd-car"><CarFront size={112} strokeWidth={1.25}/></div>
-          <div className="bd-art-label"><ShieldCheck size={13}/> VIAJE SEGURO</div>
+          <div className="bd-art-label"><ShieldCheck size={13}/> CAMIONETAS · TOYOTA FORTUNER</div>
         </div>
       </section>
 
@@ -205,8 +205,8 @@ export default function App() {
       <section className="bd-booking-wrap bd-fleet-panel" id="vehiculos">
         <div className="bd-section-heading"><div className="bd-section-icon"><CarFront size={22}/></div><div><span>COMODIDAD PARA TU RECORRIDO</span><h2>Nuestra flota</h2></div></div>
         <div className="bd-fleet-grid">
-          <article className="bd-fleet-item"><div><CarFront size={28}/></div><strong>Camionetas</strong><span>Prácticas y preparadas para conectar nuestros destinos.</span></article>
-          <article className="bd-fleet-item"><div><CarFront size={28}/></div><strong>Toyota Fortuner</strong><span>Espacio y comodidad para tus viajes por carretera.</span></article>
+          <article className="bd-fleet-item"><div><CarFront size={28}/></div><small className="bd-fleet-tag">CAMIONETAS</small><strong>Camionetas</strong><span>Una opción práctica para tus recorridos y conexiones entre destinos.</span></article>
+          <article className="bd-fleet-item"><div><Car size={28}/></div><small className="bd-fleet-tag">SUV</small><strong>Toyota Fortuner</strong><span>Comodidad y espacio para coordinar tus viajes por carretera.</span></article>
         </div>
       </section>
 
