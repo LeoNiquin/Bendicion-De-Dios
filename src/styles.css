@@ -3765,7 +3765,8 @@ body{margin:0;min-width:320px;background:#eef2f5}
  .bd-hero{min-height:455px}
  .bd-hero h1{font-size:39px}
  .bd-field-row{grid-template-columns:1fr}
- .bd-swap-icon{display:none}
+ .bd-swap-icon{display:grid;justify-self:center;width:42px;height:34px;transform:rotate(90deg)}
+ .bd-swap-icon:hover{transform:rotate(270deg)}
  .bd-two-fields{grid-template-columns:1fr}
  .bd-field>span{min-height:0}
 }
