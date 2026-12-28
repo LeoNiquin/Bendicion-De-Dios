@@ -96,13 +96,13 @@ export default function App() {
       return;
     }
     const message = [
-      "Buen día. Quisiera contratar un servicio de carrera a otro destino. ¿Podrían darme información?",
+      "¡Hola! Bendición de Dios. Estoy interesado(a) en contratar un servicio de transporte hacia otro destino. Quisiera conocer la disponibilidad y recibir una cotización, por favor.",
       "",
       "Lugar de salida: " + nationalOrigin.trim(),
       "Destino: " + nationalDestination.trim(),
       "Nombre: " + nationalPassenger.trim(),
       "",
-      "Deseo coordinar por WhatsApp la disponibilidad y el precio de la carrera."
+      "Quedo atento(a) a su respuesta para coordinar los detalles del viaje. Muchas gracias."
     ].join("\\n");
     window.open("https://wa.me/" + PHONE_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
     setNationalFeedback("Tu solicitud de cotización está preparada. El conductor coordinará contigo por WhatsApp el precio y los detalles.");
