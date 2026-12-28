@@ -1,0 +1,108 @@
+name: Generar APK Android
+# Rebuild admin APK with the latest native background-notification service.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Compilar aplicacion web
+        env:
+          VITE_NOTIFICATION_WORKER_URL: "https://transportes-niquin-notifications.leoniquinproducciones.workers.dev"
+        run: npm run build
+
+      - name: Crear proyecto Android si no existe
+        run: |
+          if [ ! -f android/app/build.gradle ] && [ ! -f android/app/build.gradle.kts ]; then
+            mkdir -p /tmp/niquin-assets
+            if [ -f android/app/src/main/res/raw/niquin_claxon.mp3 ]; then
+              cp android/app/src/main/res/raw/niquin_claxon.mp3 /tmp/niquin-assets/niquin_claxon.mp3
+            fi
+            rm -rf android
+            npx cap add android
+            mkdir -p android/app/src/main/res/raw
+            if [ -f /tmp/niquin-assets/niquin_claxon.mp3 ]; then
+              cp /tmp/niquin-assets/niquin_claxon.mp3 android/app/src/main/res/raw/niquin_claxon.mp3
+            fi
+          else
+            echo "El proyecto Android nativo ya existe; se reutiliza."
+          fi
+
+      - name: Instalar configuracion Firebase para Android
+        run: |
+          test -f google-services.json
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
+
+      - name: Sincronizar Capacitor
+        run: npx cap sync android
+
+      - name: Instalar claxon original en recursos Android
+        run: |
+          test -f public/niquin-claxon.mp3
+          mkdir -p android/app/src/main/res/raw
+          cp public/niquin-claxon.mp3 android/app/src/main/res/raw/niquin_claxon.mp3
+          test -s android/app/src/main/res/raw/niquin_claxon.mp3
+
+      - name: Configurar version Android 1.1.2
+        run: python3 scripts/set-android-version.py
+
+      - name: Aplicar icono moderno de combi Transportes Niquin
+        run: python3 scripts/create-android-icon.py
+
+      - name: Integrar voz nativa en notificaciones push Android
+        run: python3 scripts/add-android-push-voice.py
+
+      - name: Habilitar permiso de cámara en Android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text()
+          permission = '    <uses-permission android:name="android.permission.CAMERA" />' + chr(10)
+          feature = '    <uses-feature android:name="android.hardware.camera" android:required="false" />' + chr(10)
+          if "android.permission.CAMERA" not in content:
+              content = content.replace("<manifest", "<manifest", 1)
+              close = content.find(">", content.find("<manifest")) + 1
+              content = content[:close] + chr(10) + permission + feature + content[close:]
+              manifest.write_text(content)
+          PY
+
+      - name: Generar APK de prueba
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Publicar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rutas-Turushmalca-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
