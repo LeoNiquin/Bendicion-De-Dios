@@ -155,6 +155,15 @@ export default function App() {
         </div>
       </section>
 
+      <section className="bd-scripture-banner" aria-live="polite" aria-atomic="true">
+        <span className="bd-scripture-star" aria-hidden="true">✦</span>
+        <div>
+          <p>“{currentVerse.text}”</p>
+          <strong>{currentVerse.reference}</strong>
+        </div>
+        <span className="bd-scripture-caption">QUE DIOS ACOMPAÑE CADA CAMINO</span>
+      </section>
+
       <nav className="bd-route-strip" aria-label="Destinos disponibles">
         <span>DESTINOS QUE CONECTAMOS</span>
         {["Huamachuco","Chagual","Patas","Retamas","Tayabamba","Trujillo"].map((place,index)=><React.Fragment key={place}>{index>0&&<i/>}<div>{place}</div></React.Fragment>)}
