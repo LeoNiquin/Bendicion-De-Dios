@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowLeftRight, Car, CarFront, ChevronRight, MapPin,
+  ArrowLeftRight, CarFront, ChevronRight, MapPin,
   MessageCircle, Mountain, Phone, ShieldCheck, Sparkles, Users
 } from "lucide-react";
 
@@ -213,16 +213,10 @@ export default function App() {
       <section className="bd-booking-wrap bd-routes-panel" id="rutas">
         <div className="bd-section-heading"><div className="bd-section-icon"><Mountain size={22}/></div><div><span>RECORRIDOS DISPONIBLES</span><h2>Nuestras rutas</h2></div></div>
         <p className="bd-intro">Atendemos estos destinos con coordinación directa. Consulta disponibilidad para tu recorrido.</p>
-        <div className="bd-route-grid">
-          {routeList.map(([from,to])=><article className="bd-route-item" key={from+"-"+to}><span><MapPin size={14}/>{from}</span><ChevronRight size={16}/><strong>{to}</strong></article>)}
-        </div>
-      </section>
-
-      <section className="bd-booking-wrap bd-fleet-panel" id="vehiculos">
-        <div className="bd-section-heading"><div className="bd-section-icon"><CarFront size={22}/></div><div><span>COMODIDAD PARA TU RECORRIDO</span><h2>Nuestra flota</h2></div></div>
-        <div className="bd-fleet-grid">
-          <article className="bd-fleet-item"><div><CarFront size={28}/></div><small className="bd-fleet-tag">CAMIONETAS</small><strong>Camionetas</strong><span>Una opción práctica para tus recorridos y conexiones entre destinos.</span></article>
-          <article className="bd-fleet-item"><div><Car size={28}/></div><small className="bd-fleet-tag">SUV</small><strong>Toyota Fortuner</strong><span>Comodidad y espacio para coordinar tus viajes por carretera.</span></article>
+        <div className="bd-route-grid bd-route-buttons">
+          {routeList.map(([from,to])=><button className="bd-route-item bd-route-button" type="button" key={from+"-"+to} onClick={()=>{setOrigin(from);setDestination(to);setActiveStep(1);setFeedback("Recorrido seleccionado. Continúa con tu solicitud.");document.getElementById("solicitar")?.scrollIntoView({behavior:"smooth",block:"start"});}}>
+            <span className="bd-route-origin"><MapPin size={15}/>{from}</span><ChevronRight size={18}/><strong>{to}</strong><small>Elegir ruta <span>↗</span></small>
+          </button>)}
         </div>
       </section>
 
