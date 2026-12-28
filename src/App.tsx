@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowLeftRight, CarFront, CheckCircle2, ChevronRight, Compass, MapPin,
+  ArrowLeftRight, CarFront, ChevronRight, MapPin,
   MessageCircle, Mountain, Phone, ShieldCheck, Sparkles, Users
 } from "lucide-react";
 
