@@ -1,41 +1,28 @@
-# Rutas Turushmalca – Huamachuco
+# Bendición de Dios
 
-Aplicación para pasajeros y administración de tarifas, preparada para web/PWA y Android con Capacitor. La conexión de datos y autenticación utiliza **Firebase**. Supabase ya no forma parte del proyecto.
+Aplicación web para solicitar viajes con Bendición de Dios.
 
-## Funciones disponibles
-- Pantalla de bienvenida y selección de las ocho rutas (ida y retorno).
-- Selección visual de 14 asientos.
-- Consulta y sincronización de tarifas desde Cloud Firestore.
-- Acceso privado del administrador mediante Firebase Authentication.
-- El panel permite modificar las ocho tarifas; solo el UID autorizado puede escribirlas.
+## Funcionamiento
+- El pasajero elige origen y destino.
+- Indica cuántas personas viajarán.
+- Selecciona el vehículo preferido: camioneta o Toyota Fortuner.
+- Completa su nombre y número de celular.
+- Envía la solicitud por WhatsApp al **+51 925 073 007**.
+- La empresa confirma directamente la disponibilidad del vehículo.
 
-## Configuración de Firebase
-La configuración web está en `src/lib/firebase.ts`. La clave web de Firebase identifica la aplicación; la protección real depende de Authentication y las reglas de Firestore.
+## Rutas contempladas
+- Huamachuco hacia Chagual, Patas, Retamas y Tayabamba.
+- Chagual, Patas, Retamas y Tayabamba hacia Huamachuco.
+- Retamas y Patas hacia Trujillo.
+- Trujillo hacia Retamas y Patas.
 
-En Firebase Console:
-1. Activa los métodos de acceso Correo electrónico/Contraseña y Google si deseas usar ambos.
-2. Crea Cloud Firestore.
-3. Publica las reglas del archivo `firestore.rules`.
-4. Verifica que el usuario administrador tenga el UID autorizado que aparece en las reglas y en `src/App.tsx`.
+Las salidas son diarias y no tienen un horario fijo. La aplicación no solicita fechas ni muestra horarios.
 
-No compartas contraseñas ni claves privadas. No cambies el UID del administrador sin actualizar ambos lugares.
-
-## Desarrollo web
+## Desarrollo
 ```bash
 npm install
 npm run dev
 npm run build
 ```
 
-## Android
-```bash
-npm install
-npm run android:add
-npm run android:sync
-npm run android:open
-```
-
-## Estado funcional actual
-La pantalla de bienvenida, navegación de rutas, selección visual de asientos, inicio de sesión administrativo y gestión/sincronización de tarifas están implementados. **La reserva todavía es una demostración:** no crea reservas reales, no bloquea asientos, no emite boletos QR ni procesa pagos. Esas funciones requieren completar el flujo seguro de reservas y salidas antes de ofrecer la aplicación al público.
-
-La APK de prueba se genera con GitHub Actions desde la rama `main`.
+La aplicación utiliza WhatsApp para enviar las solicitudes. No comparte las reservas, usuarios ni datos con Transportes Niquin.
