@@ -4029,3 +4029,96 @@ body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#81
   .bd-vehicle-photo { min-height: 230px; }
   .welcome-photo { height: 190px; }
 }
+
+
+/* CONTRASTE Y LEGIBILIDAD — Bendición de Dios */
+.bd-app{
+  background:
+    radial-gradient(ellipse at 85% 8%,rgba(204,170,108,.18),transparent 28%),
+    linear-gradient(145deg,#e8eef0 0%,#f4f1e8 48%,#e5eceb 100%)!important;
+  color:#142d3b!important;
+}
+.bd-hero{
+  background:linear-gradient(120deg,#092638 0%,#124653 58%,#245e60 100%)!important;
+}
+.bd-hero h1,.bd-hero-copy>p,.bd-eyebrow,.bd-daily-note{
+  text-shadow:0 1px 3px rgba(0,0,0,.28);
+}
+.bd-booking-wrap,.bd-contact-card{
+  background:#ffffff!important;
+  border-color:#cbd8d8!important;
+  box-shadow:0 16px 38px rgba(14,43,55,.12)!important;
+}
+.bd-section-heading h2{color:#102f40!important}
+.bd-section-heading>div>span{color:#805b20!important}
+.bd-intro{color:#405967!important}
+.bd-field>span{color:#173c4c!important}
+.bd-field input,.bd-field select{
+  background:#fff!important;
+  color:#142f3e!important;
+  border:1.5px solid #aebfc3!important;
+}
+.bd-field input::placeholder{color:#667984!important;opacity:1}
+.bd-field select option{background:#fff;color:#142f3e}
+.bd-vehicle-note{
+  background:#f5f0e4!important;
+  color:#344f5b!important;
+  border-left-color:#a77a35!important;
+}
+.bd-privacy{color:#526873!important}
+.bd-route-item{
+  background:#fff!important;
+  border-color:#cbd8df!important;
+  color:#344f60!important;
+}
+.bd-route-item strong{color:#102f45!important}
+.bd-fleet-item{
+  background:#fff!important;
+  border-color:#cbd8df!important;
+}
+.bd-fleet-item strong{color:#102f45!important}
+.bd-fleet-item span{color:#405968!important}
+.bd-fleet-tag{
+  background:#fff0c9!important;
+  color:#70480d!important;
+  border-color:#d9bd7e!important;
+}
+.bd-contact-card p{color:#405967!important}
+.bd-contact-card strong{color:#123849!important}
+.bd-contact-card>div>a{color:#78551d!important}
+.bd-footer{color:#405b61!important}
+.bd-footer strong{color:#254a4d!important}
+.bd-route-strip{
+  background:#fff!important;
+  border-color:#cbd8d8!important;
+  color:#294d59!important;
+}
+.bd-route-strip>span{color:#78551d!important}
+.web-passenger-welcome .welcome-content{
+  background:linear-gradient(145deg,rgba(7,29,44,.97),rgba(13,48,59,.96))!important;
+  border-color:rgba(238,205,137,.62)!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.42)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.web-passenger-welcome .welcome-scripture{
+  background:linear-gradient(135deg,#08283a,#174d50)!important;
+}
+.web-passenger-welcome .welcome-content>p{color:#f0f5f7!important}
+.web-passenger-welcome .welcome-thanks,
+.web-passenger-welcome>footer{color:#edf3f4!important}
+.web-passenger-welcome .welcome-route{
+  background:rgba(4,22,34,.72)!important;
+  border-color:rgba(255,255,255,.34)!important;
+  color:#fff!important;
+}
+.bd-art-label{
+  background:rgba(5,27,39,.94)!important;
+  border-color:rgba(255,255,255,.78)!important;
+  color:#fff!important;
+}
+@media(max-width:700px){
+  .bd-booking-wrap{background:#fff!important}
+  .bd-field input,.bd-field select{font-size:16px!important}
+  .bd-intro,.bd-vehicle-note,.bd-privacy{font-size:12px!important}
+}
