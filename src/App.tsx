@@ -108,7 +108,7 @@ export default function App() {
           </div>
           <div className="welcome-kicker"><ShieldCheck size={17}/> VIAJA CON TRANQUILIDAD</div>
           <h1>Tu camino,<br/><em>en buenas manos.</em></h1>
-          <p>Conectamos destinos con un servicio cercano y confiable. Cuéntanos tu recorrido y coordinaremos contigo la disponibilidad del vehículo.</p>
+          <p>Viaja seguro y tranquilo. Elige tu destino, solicita tu viaje y nosotros coordinaremos contigo.</p>
           <div className="welcome-route"><MapPin size={17}/> Huamachuco · Chagual · Patas · Retamas · Tayabamba · Trujillo <ShieldCheck size={18}/></div>
           <button className="welcome-start" onClick={() => setStarted(true)}>SOLICITAR UN VIAJE <span>→</span></button>
           <span className="welcome-thanks">Camionetas y Toyota Fortuner · Atención por WhatsApp</span>
@@ -134,7 +134,7 @@ export default function App() {
         <div className="bd-hero-copy">
           <span className="bd-eyebrow"><ShieldCheck size={16}/> VIAJA CON TRANQUILIDAD</span>
           <h1>Tu camino,<br/><em>en buenas manos.</em></h1>
-          <p>Conectamos tus destinos con un servicio cercano, cómodo y confiable. Cuéntanos tu recorrido y coordinaremos contigo la disponibilidad del vehículo.</p>
+          <p>Viaja seguro y tranquilo. Elige tu destino, solicita tu viaje y nosotros coordinaremos contigo.</p>
           <div className="bd-daily-note"><span className="bd-pulse"/> Salidas diarias · Coordinación directa</div>
         </div>
         <div className="bd-vehicle-art bd-vehicle-photo" aria-label="Toyota de Bendición de Dios">
