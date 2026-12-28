@@ -279,7 +279,7 @@ export default function App() {
 
       <section className="bd-contact-card">
         <div className="bd-contact-mark"><ShieldCheck size={22}/></div>
-        <div><strong>Estamos listos para ayudarte</strong><p>Coordina tu viaje directamente con Bendición de Dios.</p><a href={whatsappUrl} target="_blank" rel="noreferrer">+51 925 073 007</a></div>
+        <div><strong>Estamos listos para ayudarte</strong><p>Coordina tus rutas habituales o cotiza una carrera a cualquier destino del Perú directamente con Bendición de Dios por WhatsApp.</p><a href={whatsappUrl} target="_blank" rel="noreferrer">+51 925 073 007</a></div>
         <a className="bd-contact-button" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Abrir WhatsApp"><MessageCircle size={20}/></a>
       </section>
 
