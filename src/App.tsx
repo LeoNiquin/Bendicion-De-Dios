@@ -155,7 +155,7 @@ export default function App() {
             <span><Phone size={14}/> Número de celular</span>
             <input type="tel" value={phone} onChange={event => setPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/>
           </label>
-          <button className="continue-button bd-submit" type="submit"><MessageCircle size={18}/> Enviar solicitud por WhatsApp <span>→</span></button>
+          <button className="continue-button bd-submit" type="submit" aria-label="Enviar solicitud de viaje por WhatsApp"><MessageCircle size={18}/> Enviar solicitud por WhatsApp <span>→</span></button>
           {feedback && <p className="booking-feedback" role="status">{feedback}</p>}
           <p className="terms">No se confirma automáticamente ningún vehículo. Nuestro equipo revisará la disponibilidad y se comunicará contigo.</p>
         </form>
