@@ -4283,3 +4283,97 @@ body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#81
   .bd-route-button>strong{font-size:11px}
 }
 @media(max-width:360px){.bd-route-buttons{grid-template-columns:1fr!important}}
+
+
+/* Efectos 3D y movimiento suave — Bendición de Dios */
+@keyframes bd-float-vehicle {
+  0%,100% { transform: translateY(0) rotateX(0deg); }
+  50% { transform: translateY(-7px) rotateX(1deg); }
+}
+@keyframes bd-soft-glow {
+  0%,100% { box-shadow: 0 14px 34px rgba(14,43,55,.12), 0 0 0 rgba(193,139,46,0); }
+  50% { box-shadow: 0 20px 42px rgba(14,43,55,.17), 0 0 22px rgba(193,139,46,.12); }
+}
+@keyframes bd-rise-in {
+  from { opacity: 0; transform: perspective(900px) translateY(18px) rotateX(3deg); }
+  to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0); }
+}
+.bd-app .bd-vehicle-photo {
+  transform-style: preserve-3d;
+  animation: bd-float-vehicle 6s ease-in-out infinite;
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+.bd-app .bd-vehicle-photo:hover {
+  transform: perspective(900px) rotateY(-3deg) rotateX(2deg) translateY(-5px);
+  box-shadow: 0 28px 58px rgba(7,30,43,.3);
+}
+.bd-app .bd-trip-choice-options { perspective: 1000px; }
+.bd-app .bd-trip-option {
+  position: relative;
+  overflow: hidden;
+  transform: perspective(850px) translateZ(0);
+  transform-style: preserve-3d;
+  box-shadow: 0 7px 0 rgba(20,54,66,.07), 0 12px 24px rgba(20,54,66,.09);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease;
+}
+.bd-app .bd-trip-option::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.5) 48%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform .65s ease;
+}
+.bd-app .bd-trip-option:hover,
+.bd-app .bd-trip-option:focus-visible {
+  transform: perspective(850px) translateY(-5px) rotateX(3deg) rotateY(-1deg);
+  box-shadow: 0 5px 0 rgba(20,54,66,.08), 0 19px 32px rgba(20,54,66,.17);
+  outline: none;
+}
+.bd-app .bd-trip-option:hover::after,
+.bd-app .bd-trip-option:focus-visible::after { transform: translateX(130%); }
+.bd-app .bd-trip-option.active {
+  transform: perspective(850px) translateY(-2px) translateZ(10px);
+  box-shadow: 0 5px 0 rgba(145,101,31,.12), 0 15px 28px rgba(145,101,31,.17);
+}
+.bd-app .bd-booking-wrap,
+.bd-app .bd-contact-card {
+  transform-style: preserve-3d;
+  animation: bd-rise-in .65s cubic-bezier(.2,.7,.2,1) both, bd-soft-glow 7s ease-in-out 1s infinite;
+}
+.bd-app .bd-form-section {
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.bd-app .bd-form-section:focus-within {
+  transform: perspective(900px) translateY(-2px) rotateX(.5deg);
+  border-color: #b58b49;
+  box-shadow: 0 12px 25px rgba(17,48,58,.09);
+}
+.bd-app .bd-submit,
+.bd-app .bd-national-submit,
+.bd-app .bd-step-next {
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  box-shadow: 0 7px 0 rgba(8,35,47,.12), 0 12px 22px rgba(8,35,47,.16);
+}
+.bd-app .bd-submit:hover,
+.bd-app .bd-national-submit:hover,
+.bd-app .bd-step-next:hover {
+  transform: translateY(-3px) perspective(500px) rotateX(2deg);
+  filter: brightness(1.06);
+  box-shadow: 0 9px 0 rgba(8,35,47,.1), 0 18px 28px rgba(8,35,47,.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bd-app .bd-vehicle-photo,
+  .bd-app .bd-booking-wrap,
+  .bd-app .bd-contact-card { animation: none !important; }
+  .bd-app .bd-trip-option,
+  .bd-app .bd-form-section,
+  .bd-app .bd-submit,
+  .bd-app .bd-national-submit,
+  .bd-app .bd-step-next { transition: none !important; }
+}
+@media (max-width: 700px) {
+  .bd-app .bd-vehicle-photo { animation-duration: 8s; }
+  .bd-app .bd-trip-option:hover { transform: translateY(-2px); }
+}
