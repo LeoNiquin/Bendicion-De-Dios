@@ -110,8 +110,7 @@ export default function App() {
             <span className="scripture-subtitle">QUE DIOS ACOMPAÑE CADA CAMINO</span>
           </div>
           <div className="welcome-photo">
-            <div className="welcome-mountains"/>
-            <div className="welcome-road"/>
+            <img src="https://raw.githubusercontent.com/LeoNiquin/Bendicion-De-Dios/main/IMG-20261228-WA0013.jpg" alt="Toyota negra de Bendición de Dios" />
             <div className="welcome-photo-caption">CADA CAMINO, UNA BENDICIÓN</div>
           </div>
           <div className="welcome-kicker"><Sparkles size={13}/> VIAJA CON TRANQUILIDAD</div>
@@ -145,12 +144,8 @@ export default function App() {
           <p>Conectamos tus destinos con un servicio cercano, cómodo y confiable. Cuéntanos tu recorrido y coordinaremos contigo la disponibilidad del vehículo.</p>
           <div className="bd-daily-note"><span className="bd-pulse"/> Salidas diarias · Coordinación directa</div>
         </div>
-        <div className="bd-vehicle-art" aria-label="Ilustración de una camioneta viajando por la sierra">
-          <div className="bd-sun"/>
-          <div className="bd-mountain bd-mountain-back"/>
-          <div className="bd-mountain bd-mountain-front"/>
-          <div className="bd-road"/>
-          <div className="bd-car"><CarFront size={112} strokeWidth={1.25}/></div>
+        <div className="bd-vehicle-art bd-vehicle-photo" aria-label="Toyota de Bendición de Dios">
+          <img src="https://raw.githubusercontent.com/LeoNiquin/Bendicion-De-Dios/main/IMG-20261228-WA0013.jpg" alt="Toyota negra de Bendición de Dios" />
           <div className="bd-art-label"><ShieldCheck size={13}/> CAMIONETAS · TOYOTA FORTUNER</div>
         </div>
       </section>
