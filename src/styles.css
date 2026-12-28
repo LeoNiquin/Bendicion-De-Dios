@@ -4202,3 +4202,19 @@ body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#81
   .bd-form-section-title strong{font-size:13px}
   .bd-form-section-title small{font-size:10px}
 }
+
+/* Mensaje visible y formulario compacto por pasos */
+.web-passenger-welcome .welcome-kicker{display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;gap:9px!important;width:max-content!important;max-width:100%!important;min-height:42px!important;margin:5px auto 0!important;padding:10px 17px!important;border:1px solid #f2d89f!important;border-radius:999px!important;background:linear-gradient(110deg,#f1d9a4,#d7b879)!important;color:#102f3d!important;font-size:12px!important;font-weight:950!important;letter-spacing:1.4px!important;text-shadow:none!important;box-shadow:0 7px 20px #0004!important}
+.bd-eyebrow{display:inline-flex!important;align-items:center!important;gap:8px!important;width:max-content!important;padding:10px 15px!important;border:1px solid rgba(241,216,164,.8)!important;border-radius:999px!important;background:#f0d69d!important;color:#163846!important;font-size:11px!important;font-weight:950!important;letter-spacing:1.25px!important;text-shadow:none!important}
+.bd-step-nav{position:sticky;top:8px;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:7px;border:1px solid #cbd5d8;border-radius:17px;background:rgba(255,255,255,.97);box-shadow:0 9px 24px rgba(16,43,54,.13);backdrop-filter:blur(12px)}
+.bd-step-nav button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:43px;padding:8px 6px;border:1px solid transparent;border-radius:12px;background:#f0f3f4;color:#33464f;font:800 11px 'DM Sans',sans-serif;cursor:pointer}
+.bd-step-nav button span{display:grid;place-items:center;flex:none}
+.bd-step-nav button.active{background:#173f4c;color:#fff;border-color:#173f4c;box-shadow:0 4px 12px rgba(23,63,76,.22)}
+.bd-step-actions{display:flex;align-items:center;gap:10px}
+.bd-step-next,.bd-step-back{min-height:53px;padding:0 19px;border-radius:14px;font:900 13px 'DM Sans',sans-serif;cursor:pointer}
+.bd-step-next{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #173f4c;background:linear-gradient(110deg,#173f4c,#28616a);color:#fff;box-shadow:0 8px 18px rgba(23,63,76,.2)}
+.bd-step-next span{font-size:18px}
+.bd-step-back{border:1px solid #9eafb4;background:#fff;color:#193946}
+.bd-step-actions .bd-submit{flex:1;margin:0}
+.bd-reservation-form .bd-privacy{margin-top:0}
+@media(max-width:430px){.bd-step-nav{gap:4px;padding:5px}.bd-step-nav button{flex-direction:column;gap:3px;min-height:52px;font-size:9px}.bd-step-actions{position:sticky;bottom:8px;z-index:4;padding:7px;border:1px solid #d1dadd;border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(16,43,54,.16);backdrop-filter:blur(12px)}}
