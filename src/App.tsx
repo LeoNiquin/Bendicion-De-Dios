@@ -170,20 +170,28 @@ export default function App() {
           <div><span>COORDINA TU RECORRIDO</span><h2>Solicita tu viaje</h2></div>
         </div>
         <p className="bd-intro">Completa estos datos. Tu solicitud se enviará por WhatsApp y nuestro equipo confirmará la disponibilidad contigo.</p>
-        <form className="bd-form" onSubmit={submitRequest}>
-          <div className="bd-field-row">
-            <label className="bd-field"><span><MapPin size={14}/> Lugar de salida</span><select value={origin} onChange={event=>changeOrigin(event.target.value)}>{Object.keys(destinations).map(place=><option key={place} value={place}>{place}</option>)}</select></label>
-            <button className="bd-swap-icon" type="button" aria-label="Intercambiar salida y llegada" title="Intercambiar salida y llegada" onClick={()=>{const nextOrigin=destination;const nextDestination=origin;setOrigin(nextOrigin);setDestination(nextDestination);setFeedback("");}}><ArrowLeftRight size={20}/></button>
-            <label className="bd-field"><span><MapPin size={14}/> Lugar de llegada</span><select value={destination} onChange={event=>{setDestination(event.target.value);setFeedback("");}}>{destinationOptions.map(place=><option key={place} value={place}>{place}</option>)}</select></label>
-          </div>
-          <div className="bd-field-row bd-two-fields">
-            <label className="bd-field"><span><Users size={14}/> Número de personas</span><input type="number" min="1" step="1" inputMode="numeric" value={people} onChange={event=>setPeople(event.target.value)} required/></label>
-            <label className="bd-field"><span><CarFront size={14}/> Vehículo preferido</span><select value={vehicle} onChange={event=>setVehicle(event.target.value as Vehicle)}><option value="Camioneta">Camioneta</option><option value="Toyota Fortuner">Toyota Fortuner</option></select></label>
-          </div>
-          <p className="bd-vehicle-note">El vehículo que elijas es de preferencia. Nuestro equipo confirmará la disponibilidad contigo por WhatsApp.</p>
-          <div className="bd-form-divider"><span>TUS DATOS DE CONTACTO</span></div>
-          <label className="bd-field"><span>Nombre completo</span><input type="text" value={passenger} onChange={event=>setPassenger(event.target.value)} placeholder="Escribe tu nombre y apellido" autoComplete="name" maxLength={100} required/></label>
-          <label className="bd-field"><span><Phone size={14}/> Número de celular</span><input type="tel" value={phone} onChange={event=>setPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/></label>
+        <form className="bd-form bd-reservation-form" onSubmit={submitRequest}>
+          <section className="bd-form-section">
+            <div className="bd-form-section-title"><span className="bd-form-step">01</span><div><strong>Tu recorrido</strong><small>Indica desde dónde sales y a dónde vas.</small></div></div>
+            <div className="bd-field-row">
+              <label className="bd-field"><span><MapPin size={14}/> Lugar de salida</span><select value={origin} onChange={event=>changeOrigin(event.target.value)}>{Object.keys(destinations).map(place=><option key={place} value={place}>{place}</option>)}</select></label>
+              <button className="bd-swap-icon" type="button" aria-label="Intercambiar salida y llegada" title="Intercambiar salida y llegada" onClick={()=>{const nextOrigin=destination;const nextDestination=origin;setOrigin(nextOrigin);setDestination(nextDestination);setFeedback("");}}><ArrowLeftRight size={20}/></button>
+              <label className="bd-field"><span><MapPin size={14}/> Lugar de llegada</span><select value={destination} onChange={event=>{setDestination(event.target.value);setFeedback("");}}>{destinationOptions.map(place=><option key={place} value={place}>{place}</option>)}</select></label>
+            </div>
+          </section>
+          <section className="bd-form-section">
+            <div className="bd-form-section-title"><span className="bd-form-step">02</span><div><strong>Detalles del viaje</strong><small>Cuántas personas viajan y qué vehículo prefieres.</small></div></div>
+            <div className="bd-field-row bd-two-fields">
+              <label className="bd-field"><span><Users size={14}/> Número de personas</span><input type="number" min="1" step="1" inputMode="numeric" value={people} onChange={event=>setPeople(event.target.value)} required/></label>
+              <label className="bd-field"><span><CarFront size={14}/> Vehículo preferido</span><select value={vehicle} onChange={event=>setVehicle(event.target.value as Vehicle)}><option value="Camioneta">Camioneta</option><option value="Toyota Fortuner">Toyota Fortuner</option></select></label>
+            </div>
+            <p className="bd-vehicle-note">El vehículo que elijas es de preferencia. Nuestro equipo confirmará la disponibilidad contigo por WhatsApp.</p>
+          </section>
+          <section className="bd-form-section">
+            <div className="bd-form-section-title"><span className="bd-form-step">03</span><div><strong>Tus datos</strong><small>Así podremos comunicarnos contigo.</small></div></div>
+            <label className="bd-field"><span>Nombre completo</span><input type="text" value={passenger} onChange={event=>setPassenger(event.target.value)} placeholder="Escribe tu nombre y apellido" autoComplete="name" maxLength={100} required/></label>
+            <label className="bd-field"><span><Phone size={14}/> Número de celular</span><input type="tel" value={phone} onChange={event=>setPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/></label>
+          </section>
           <button className="bd-submit" type="submit"><MessageCircle size={18}/> Enviar solicitud por WhatsApp <span>→</span></button>
           {feedback&&<p className="bd-feedback" role="status">{feedback}</p>}
           <p className="bd-privacy">Tu solicitud no confirma automáticamente un vehículo. Te contactaremos para verificar disponibilidad y coordinar los detalles.</p>
