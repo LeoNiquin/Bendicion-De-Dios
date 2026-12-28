@@ -103,7 +103,7 @@ export default function App() {
       "Nombre: " + nationalPassenger.trim(),
       "",
       "Quedo atento(a) a su respuesta para coordinar los detalles del viaje. Muchas gracias."
-    ].join("\\n");
+    ].join("\n");
     window.open("https://wa.me/" + PHONE_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
     setNationalFeedback("Tu solicitud de cotización está preparada. El conductor coordinará contigo por WhatsApp el precio y los detalles.");
   }
