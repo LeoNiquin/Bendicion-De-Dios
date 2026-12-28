@@ -4218,3 +4218,68 @@ body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#81
 .bd-step-actions .bd-submit{flex:1;margin:0}
 .bd-reservation-form .bd-privacy{margin-top:0}
 @media(max-width:430px){.bd-step-nav{gap:4px;padding:5px}.bd-step-nav button{flex-direction:column;gap:3px;min-height:52px;font-size:9px}.bd-step-actions{position:sticky;bottom:8px;z-index:4;padding:7px;border:1px solid #d1dadd;border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(16,43,54,.16);backdrop-filter:blur(12px)}}
+
+
+/* Rutas como opciones flotantes y seleccionables */
+.bd-route-buttons{gap:13px!important}
+.bd-route-button{
+  position:relative;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);
+  align-items:center;
+  gap:9px!important;
+  min-height:88px;
+  padding:15px 14px 25px!important;
+  border:1px solid #c8d6d8!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fff 0%,#f1f7f6 100%)!important;
+  color:#183b49!important;
+  text-align:left;
+  font:700 12px 'DM Sans',sans-serif;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(17,48,58,.08),0 2px 5px rgba(17,48,58,.04);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.bd-route-button:hover,.bd-route-button:focus-visible{
+  transform:translateY(-3px);
+  border-color:#b58b49!important;
+  box-shadow:0 13px 26px rgba(17,48,58,.14);
+  outline:none;
+}
+.bd-route-button .bd-route-origin{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  color:#315765!important;
+  font-weight:800;
+}
+.bd-route-button .bd-route-origin svg{flex:none;color:#b1843d}
+.bd-route-button>svg{color:#b1843d}
+.bd-route-button>strong{
+  min-width:0;
+  color:#102f40!important;
+  white-space:normal!important;
+  font-size:13px;
+}
+.bd-route-button>small{
+  position:absolute;
+  right:12px;
+  bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:#896324;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+}
+.bd-route-button>small span{font-size:13px}
+@media(max-width:520px){
+  .bd-route-buttons{grid-template-columns:1fr 1fr!important;gap:9px!important}
+  .bd-route-button{min-height:82px;padding:12px 9px 25px!important;gap:5px!important;font-size:10px}
+  .bd-route-button .bd-route-origin{font-size:10px}
+  .bd-route-button>strong{font-size:11px}
+}
+@media(max-width:360px){.bd-route-buttons{grid-template-columns:1fr!important}}
