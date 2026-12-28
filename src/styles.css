@@ -3962,3 +3962,23 @@ body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#81
  .bd-scripture-caption{right:0;left:0;text-align:center;font-size:6px}
 }
 @media(prefers-reduced-motion:reduce){.bd-scripture-banner{animation:none}}
+
+
+/* Identificación clara de cada tipo de vehículo */
+.bd-fleet-item{position:relative;overflow:hidden}
+.bd-fleet-tag{
+  display:inline-flex;
+  align-items:center;
+  min-height:21px;
+  padding:4px 8px;
+  border:1px solid rgba(183,125,32,.22);
+  border-radius:999px;
+  background:rgba(255,241,207,.7);
+  color:#9a6c25;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.35px;
+}
+.bd-fleet-item>strong{font-size:14px}
+.bd-fleet-item>span{max-width:38ch}
+.bd-art-label{letter-spacing:1px}
