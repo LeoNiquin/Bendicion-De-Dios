@@ -50,14 +50,12 @@ export default function App() {
   const [people, setPeople] = useState("1");
   const [vehicle, setVehicle] = useState<Vehicle>("Camioneta");
   const [passenger, setPassenger] = useState("");
-  const [phone, setPhone] = useState("");
   const [feedback, setFeedback] = useState("");
   const [activeStep, setActiveStep] = useState(1);
   const [requestType, setRequestType] = useState<"routes" | "national">("routes");
   const [nationalOrigin, setNationalOrigin] = useState("");
   const [nationalDestination, setNationalDestination] = useState("");
   const [nationalPassenger, setNationalPassenger] = useState("");
-  const [nationalPhone, setNationalPhone] = useState("");
   const [nationalFeedback, setNationalFeedback] = useState("");
 
   const destinationOptions = useMemo(() => destinations[origin] || [], [origin]);
@@ -71,7 +69,7 @@ export default function App() {
   function submitRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const count = Number(people);
-    if (!passenger.trim() || !phone.trim() || !destination || !Number.isInteger(count) || count < 1) {
+    if (!passenger.trim() || !destination || !Number.isInteger(count) || count < 1) {
       setFeedback("Completa tus datos y revisa la cantidad de personas.");
       return;
     }
@@ -83,7 +81,6 @@ export default function App() {
       "Cantidad de personas: " + count,
       "Vehículo preferido: " + vehicle,
       "Nombre: " + passenger.trim(),
-      "Celular: " + phone.trim(),
       "",
       "Por favor, confirmen la disponibilidad del vehículo. ¡Muchas gracias!"
     ].join("\n");
@@ -94,7 +91,7 @@ export default function App() {
 
   function submitNationalQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!nationalOrigin.trim() || !nationalDestination.trim() || !nationalPassenger.trim() || !nationalPhone.trim()) {
+    if (!nationalOrigin.trim() || !nationalDestination.trim() || !nationalPassenger.trim()) {
       setNationalFeedback("Completa todos los datos para continuar.");
       return;
     }
@@ -104,7 +101,6 @@ export default function App() {
       "Lugar de salida: " + nationalOrigin.trim(),
       "Destino: " + nationalDestination.trim(),
       "Nombre: " + nationalPassenger.trim(),
-      "Celular: " + nationalPhone.trim(),
       "",
       "Deseo coordinar por WhatsApp la disponibilidad y el precio de la carrera."
     ].join("\\n");
@@ -211,7 +207,6 @@ export default function App() {
           <div className="bd-form-section">
             <div className="bd-form-section-title"><span className="bd-form-step">03</span><div><strong>Tus datos</strong><small>Para que el conductor pueda comunicarse contigo.</small></div></div>
             <label className="bd-field"><span>Nombre completo</span><input value={nationalPassenger} onChange={event=>setNationalPassenger(event.target.value)} placeholder="Escribe tu nombre y apellido" autoComplete="name" maxLength={100} required/></label>
-            <label className="bd-field"><span><Phone size={14}/> Número de celular</span><input type="tel" value={nationalPhone} onChange={event=>setNationalPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/></label>
           </div>
           <button className="bd-submit bd-national-submit" type="submit"><MessageCircle size={18}/> Enviar para cotizar por WhatsApp <span>→</span></button>
           {nationalFeedback&&<p className="bd-feedback" role="status">{nationalFeedback}</p>}
@@ -251,7 +246,6 @@ export default function App() {
           {activeStep===3&&<section className="bd-form-section">
             <div className="bd-form-section-title"><span className="bd-form-step">03</span><div><strong>Tus datos</strong><small>Así podremos comunicarnos contigo.</small></div></div>
             <label className="bd-field"><span>Nombre completo</span><input type="text" value={passenger} onChange={event=>setPassenger(event.target.value)} placeholder="Escribe tu nombre y apellido" autoComplete="name" maxLength={100} required/></label>
-            <label className="bd-field"><span><Phone size={14}/> Número de celular</span><input type="tel" value={phone} onChange={event=>setPhone(event.target.value)} placeholder="Tu número de contacto" autoComplete="tel" maxLength={20} required/></label>
           </section>}
           <div className="bd-step-actions">
             {activeStep>1&&<button className="bd-step-back" type="button" onClick={()=>{setActiveStep(step=>step-1);setFeedback("");}}>← Anterior</button>}
