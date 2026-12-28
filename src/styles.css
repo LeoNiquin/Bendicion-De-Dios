@@ -3922,3 +3922,43 @@ body[data-palette="violeta"] .bd-hero{background:linear-gradient(115deg,#241d3d,
 body[data-palette="cacao"] .bd-hero{background:linear-gradient(115deg,#33251e,#6b4935 56%,#a17b58)}
 body[data-palette="naranja"] .bd-hero{background:linear-gradient(115deg,#3b281d,#92512b 56%,#c28a4d)}
 body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#813b45 56%,#b66c63)}
+
+
+/* Versículos rotativos en la experiencia principal de Bendición de Dios */
+.bd-scripture-banner{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  width:min(100% - 36px,1040px);
+  min-height:96px;
+  margin:20px auto 8px;
+  padding:18px 22px;
+  overflow:hidden;
+  border:1px solid rgba(204,170,108,.38);
+  border-radius:20px;
+  background:linear-gradient(120deg,rgba(17,48,59,.97),rgba(36,83,81,.94));
+  box-shadow:0 14px 32px rgba(17,48,58,.13),inset 0 1px rgba(255,255,255,.12);
+  color:#fff8e9;
+  text-align:center;
+  animation:bd-scripture-enter .7s ease both;
+}
+.bd-scripture-banner:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0,rgba(231,199,139,.18),transparent 68%);
+}
+.bd-scripture-banner>div{position:relative;z-index:1}
+.bd-scripture-banner p{margin:0 0 7px;font-family:Georgia,serif;font-size:clamp(16px,2.5vw,21px);line-height:1.35;color:#fff8e9}
+.bd-scripture-banner strong{font-size:10px;letter-spacing:2px;color:#e9cb91}
+.bd-scripture-star{position:relative;z-index:1;color:#e9cb91;font-size:23px}
+.bd-scripture-caption{position:absolute;right:14px;bottom:9px;color:rgba(241,220,179,.6);font-size:7px;font-weight:800;letter-spacing:1.3px}
+@keyframes bd-scripture-enter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){
+ .bd-scripture-banner{width:calc(100% - 26px);min-height:105px;margin:14px auto 5px;padding:18px 15px 24px;gap:9px}
+ .bd-scripture-caption{right:0;left:0;text-align:center;font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){.bd-scripture-banner{animation:none}}
