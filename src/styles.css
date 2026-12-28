@@ -3769,3 +3769,30 @@ body{margin:0;min-width:320px;background:#eef2f5}
  .bd-two-fields{grid-template-columns:1fr}
  .bd-field>span{min-height:0}
 }
+
+
+/* Bendición de Dios — módulos integrados al diseño original */
+.bd-intro{margin:-3px 0 20px;color:#718092;font-size:12px;line-height:1.7}
+.bd-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.bd-form-divider{display:flex;align-items:center;gap:12px;margin:24px 0 15px;color:#a17a3c;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.bd-form-divider:after{content:"";height:1px;flex:1;background:#e8edf1}
+.bd-submit{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.bd-submit span{font-size:18px}
+.bd-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.bd-route-item{display:flex;align-items:center;gap:7px;min-width:0;padding:13px 12px;border:1px solid #e3e9ef;border-radius:12px;background:linear-gradient(145deg,#fff,#f4f7fa);color:#607185;font-size:11px}
+.bd-route-item>span{display:flex;align-items:center;gap:5px;min-width:0}
+.bd-route-item>span svg{flex:none;color:#bd8a31}
+.bd-route-item>svg{flex:none;color:#bd8a31}
+.bd-route-item strong{color:#1b344d;white-space:nowrap}
+.bd-fleet-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bd-fleet-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border:1px solid #e2e8ee;border-radius:15px;background:linear-gradient(145deg,#fff,#f1f5f8)}
+.bd-fleet-item>div{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#b77d20;background:linear-gradient(145deg,#fff1cf,#f3d58e);box-shadow:0 4px 0 #d5b66f}
+.bd-fleet-item strong{color:#19344d;font-size:13px}
+.bd-fleet-item span{color:#7c8997;font-size:11px;line-height:1.5}
+.bd-contact-icon{width:48px;height:48px;margin:0 auto 4px;border-radius:15px;display:grid;place-items:center;background:#fff0cf;color:#a8751f}
+.bd-call-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#536b82;font-size:11px;font-weight:800;text-decoration:none}
+.bd-main-footer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 10px 18px;color:#aab9c8;text-align:center}
+.bd-main-footer strong{font-size:11px;letter-spacing:1.8px;color:#f3c45f}
+.bd-main-footer span{font-size:11px}
+.bd-main-footer small{font-size:9px;color:#7f94a8}
+@media(max-width:520px){.bd-form-grid{grid-template-columns:1fr}.bd-route-grid{grid-template-columns:1fr}.bd-fleet-grid{grid-template-columns:1fr}.bd-route-item{padding:12px}.hero-route{flex-wrap:wrap;line-height:1.7}.app-shell{padding-left:13px;padding-right:13px}}
