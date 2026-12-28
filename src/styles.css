@@ -4122,3 +4122,83 @@ body[data-palette="rojo"] .bd-hero{background:linear-gradient(115deg,#351f28,#81
   .bd-field input,.bd-field select{font-size:16px!important}
   .bd-intro,.bd-vehicle-note,.bd-privacy{font-size:12px!important}
 }
+
+
+/* Formularios y tarjetas blancas: texto negro de alto contraste */
+.bd-app .bd-booking-wrap,
+.bd-app .bd-contact-card,
+.bd-app .bd-route-item,
+.bd-app .bd-fleet-item{
+  color:#111820!important;
+  background:#fff!important;
+}
+.bd-app .bd-booking-wrap :is(h1,h2,h3,strong,label,p,small,span){
+  text-shadow:none!important;
+}
+.bd-app .bd-section-heading h2,
+.bd-app .bd-fleet-item strong,
+.bd-app .bd-route-item strong,
+.bd-app .bd-contact-card strong{color:#111820!important}
+.bd-app .bd-section-heading>div>span,
+.bd-app .bd-form-divider{color:#67470f!important}
+.bd-app .bd-intro,
+.bd-app .bd-fleet-item>span,
+.bd-app .bd-contact-card p,
+.bd-app .bd-privacy{color:#303b43!important}
+.bd-app .bd-field>span{color:#111820!important}
+.bd-app .bd-field input,
+.bd-app .bd-field select{
+  background:#fff!important;
+  color:#111!important;
+  border:1.5px solid #89979e!important;
+}
+.bd-app .bd-field input::placeholder{color:#555!important}
+.bd-app .bd-field select option{color:#111!important;background:#fff!important}
+.bd-app .bd-route-item{border-color:#c4cdd1!important}
+.bd-app .bd-fleet-item{border-color:#c4cdd1!important}
+.bd-app .bd-contact-card>div>a{color:#65430c!important}
+
+/* Segunda pantalla: formulario de solicitud ordenado por pasos */
+.bd-reservation-form{gap:18px!important}
+.bd-form-section{
+  display:grid;
+  gap:14px;
+  padding:17px;
+  border:1px solid #d5dcdf;
+  border-radius:16px;
+  background:#f8fafb;
+}
+.bd-form-section-title{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding-bottom:11px;
+  border-bottom:1px solid #dce2e5;
+}
+.bd-form-step{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  border-radius:11px;
+  background:#173f4c;
+  color:#fff!important;
+  font-size:12px;
+  font-weight:900;
+}
+.bd-form-section-title>div{display:grid;gap:3px}
+.bd-form-section-title strong{color:#111820!important;font-size:14px}
+.bd-form-section-title small{color:#46545c!important;font-size:11px;line-height:1.4}
+.bd-form-section .bd-field-row{margin-top:2px}
+.bd-reservation-form .bd-submit{
+  min-height:56px;
+  color:#111!important;
+  font-weight:950;
+}
+.bd-reservation-form .bd-privacy{color:#303b43!important}
+@media(max-width:520px){
+  .bd-form-section{padding:14px 12px;gap:12px}
+  .bd-form-section-title strong{font-size:13px}
+  .bd-form-section-title small{font-size:10px}
+}
